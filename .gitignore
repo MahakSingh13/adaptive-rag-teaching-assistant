@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+data/learner.db
+data/vectorstore/
+.env
