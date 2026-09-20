@@ -1,0 +1,72 @@
+[
+    {
+        "id": 1,
+        "topic": "Machine Learning",
+        "question": "What is machine learning?",
+        "baseline_correctness": 75.0,
+        "adaptive_correctness": 75.0
+    },
+    {
+        "id": 2,
+        "topic": "Machine Learning",
+        "question": "What is the difference between supervised and unsupervised learning?",
+        "baseline_correctness": 100.0,
+        "adaptive_correctness": 100.0
+    },
+    {
+        "id": 3,
+        "topic": "Machine Learning",
+        "question": "What is overfitting in machine learning?",
+        "baseline_correctness": 100.0,
+        "adaptive_correctness": 100.0
+    },
+    {
+        "id": 4,
+        "topic": "Machine Learning",
+        "question": "What is the purpose of a training dataset?",
+        "baseline_correctness": 100.0,
+        "adaptive_correctness": 100.0
+    },
+    {
+        "id": 5,
+        "topic": "Deep Learning",
+        "question": "What is backpropagation?",
+        "baseline_correctness": 75.0,
+        "adaptive_correctness": 75.0
+    },
+    {
+        "id": 6,
+        "topic": "Deep Learning",
+        "question": "What is an activation function in a neural network?",
+        "baseline_correctness": 100.0,
+        "adaptive_correctness": 100.0
+    },
+    {
+        "id": 7,
+        "topic": "Deep Learning",
+        "question": "What is the role of an optimizer in neural network training?",
+        "baseline_correctness": 50.0,
+        "adaptive_correctness": 75.0
+    },
+    {
+        "id": 8,
+        "topic": "Transformers",
+        "question": "What is self-attention in a Transformer?",
+        "baseline_correctness": 75.0,
+        "adaptive_correctness": 100.0
+    },
+    {
+        "id": 9,
+        "topic": "Transformers",
+        "question": "What is the purpose of positional encoding?",
+        "baseline_correctness": 50.0,
+        "adaptive_correctness": 50.0
+    },
+    {
+        "id": 10,
+        "topic": "Transformers",
+        "question": "What is the difference between an encoder and a decoder in a Transformer?",
+        "baseline_correctness": 60.0,
+        "adaptive_correctness": 80.0
+    }
+]

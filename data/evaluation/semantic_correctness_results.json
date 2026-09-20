@@ -1,0 +1,522 @@
+[
+    {
+        "id": 1,
+        "topic": "Machine Learning",
+        "question": "What is machine learning?",
+        "baseline_semantic_correctness": 75.0,
+        "adaptive_semantic_correctness": 75.0,
+        "baseline_points": [
+            {
+                "expected_point": "Machine learning is a branch of artificial intelligence",
+                "similarity": 0.7547,
+                "matched": true
+            },
+            {
+                "expected_point": "It enables systems to learn from data",
+                "similarity": 0.5966,
+                "matched": true
+            },
+            {
+                "expected_point": "It identifies patterns or relationships in data",
+                "similarity": 0.3899,
+                "matched": false
+            },
+            {
+                "expected_point": "It can make predictions or decisions without being explicitly programmed for every case",
+                "similarity": 0.5364,
+                "matched": true
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "Machine learning is a branch of artificial intelligence",
+                "similarity": 0.7547,
+                "matched": true
+            },
+            {
+                "expected_point": "It enables systems to learn from data",
+                "similarity": 0.5966,
+                "matched": true
+            },
+            {
+                "expected_point": "It identifies patterns or relationships in data",
+                "similarity": 0.4327,
+                "matched": false
+            },
+            {
+                "expected_point": "It can make predictions or decisions without being explicitly programmed for every case",
+                "similarity": 0.5364,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "topic": "Machine Learning",
+        "question": "What is the difference between supervised and unsupervised learning?",
+        "baseline_semantic_correctness": 100.0,
+        "adaptive_semantic_correctness": 100.0,
+        "baseline_points": [
+            {
+                "expected_point": "Supervised learning uses labeled data",
+                "similarity": 0.6729,
+                "matched": true
+            },
+            {
+                "expected_point": "Unsupervised learning uses unlabeled data",
+                "similarity": 0.8574,
+                "matched": true
+            },
+            {
+                "expected_point": "Supervised learning learns a mapping from inputs to known outputs",
+                "similarity": 0.5033,
+                "matched": true
+            },
+            {
+                "expected_point": "Unsupervised learning discovers patterns or structure in data",
+                "similarity": 0.6928,
+                "matched": true
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "Supervised learning uses labeled data",
+                "similarity": 0.8411,
+                "matched": true
+            },
+            {
+                "expected_point": "Unsupervised learning uses unlabeled data",
+                "similarity": 0.8947,
+                "matched": true
+            },
+            {
+                "expected_point": "Supervised learning learns a mapping from inputs to known outputs",
+                "similarity": 0.739,
+                "matched": true
+            },
+            {
+                "expected_point": "Unsupervised learning discovers patterns or structure in data",
+                "similarity": 0.7239,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "topic": "Machine Learning",
+        "question": "What is overfitting in machine learning?",
+        "baseline_semantic_correctness": 50.0,
+        "adaptive_semantic_correctness": 75.0,
+        "baseline_points": [
+            {
+                "expected_point": "Overfitting occurs when a model learns the training data too closely",
+                "similarity": 0.8193,
+                "matched": true
+            },
+            {
+                "expected_point": "The model may learn noise or irrelevant details",
+                "similarity": 0.525,
+                "matched": true
+            },
+            {
+                "expected_point": "Training performance is high",
+                "similarity": 0.4999,
+                "matched": false
+            },
+            {
+                "expected_point": "Performance on unseen or test data is poor",
+                "similarity": 0.4425,
+                "matched": false
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "Overfitting occurs when a model learns the training data too closely",
+                "similarity": 0.7774,
+                "matched": true
+            },
+            {
+                "expected_point": "The model may learn noise or irrelevant details",
+                "similarity": 0.55,
+                "matched": true
+            },
+            {
+                "expected_point": "Training performance is high",
+                "similarity": 0.4616,
+                "matched": false
+            },
+            {
+                "expected_point": "Performance on unseen or test data is poor",
+                "similarity": 0.5123,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "topic": "Machine Learning",
+        "question": "What is the purpose of a training dataset?",
+        "baseline_semantic_correctness": 75.0,
+        "adaptive_semantic_correctness": 100.0,
+        "baseline_points": [
+            {
+                "expected_point": "A training dataset is used to train a machine learning model",
+                "similarity": 0.7521,
+                "matched": true
+            },
+            {
+                "expected_point": "The model learns patterns or relationships from the training data",
+                "similarity": 0.6248,
+                "matched": true
+            },
+            {
+                "expected_point": "Model parameters are adjusted during training",
+                "similarity": 0.3292,
+                "matched": false
+            },
+            {
+                "expected_point": "The learned model can then make predictions on new data",
+                "similarity": 0.6602,
+                "matched": true
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "A training dataset is used to train a machine learning model",
+                "similarity": 0.8074,
+                "matched": true
+            },
+            {
+                "expected_point": "The model learns patterns or relationships from the training data",
+                "similarity": 0.7728,
+                "matched": true
+            },
+            {
+                "expected_point": "Model parameters are adjusted during training",
+                "similarity": 0.5242,
+                "matched": true
+            },
+            {
+                "expected_point": "The learned model can then make predictions on new data",
+                "similarity": 0.7337,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "topic": "Deep Learning",
+        "question": "What is backpropagation?",
+        "baseline_semantic_correctness": 50.0,
+        "adaptive_semantic_correctness": 100.0,
+        "baseline_points": [
+            {
+                "expected_point": "Backpropagation is used to train neural networks",
+                "similarity": 0.7139,
+                "matched": true
+            },
+            {
+                "expected_point": "It calculates or propagates the error backward through the network",
+                "similarity": 0.7005,
+                "matched": true
+            },
+            {
+                "expected_point": "It uses gradients to determine how model parameters should change",
+                "similarity": 0.438,
+                "matched": false
+            },
+            {
+                "expected_point": "The gradients are used to update neural network weights",
+                "similarity": 0.4773,
+                "matched": false
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "Backpropagation is used to train neural networks",
+                "similarity": 0.8245,
+                "matched": true
+            },
+            {
+                "expected_point": "It calculates or propagates the error backward through the network",
+                "similarity": 0.609,
+                "matched": true
+            },
+            {
+                "expected_point": "It uses gradients to determine how model parameters should change",
+                "similarity": 0.5413,
+                "matched": true
+            },
+            {
+                "expected_point": "The gradients are used to update neural network weights",
+                "similarity": 0.627,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "topic": "Deep Learning",
+        "question": "What is an activation function in a neural network?",
+        "baseline_semantic_correctness": 100.0,
+        "adaptive_semantic_correctness": 75.0,
+        "baseline_points": [
+            {
+                "expected_point": "An activation function is applied to the output of a neuron",
+                "similarity": 0.8176,
+                "matched": true
+            },
+            {
+                "expected_point": "It introduces non-linearity into the neural network",
+                "similarity": 0.6768,
+                "matched": true
+            },
+            {
+                "expected_point": "It allows neural networks to learn complex relationships",
+                "similarity": 0.5262,
+                "matched": true
+            },
+            {
+                "expected_point": "Examples include ReLU, sigmoid, and tanh",
+                "similarity": 0.6184,
+                "matched": true
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "An activation function is applied to the output of a neuron",
+                "similarity": 0.7073,
+                "matched": true
+            },
+            {
+                "expected_point": "It introduces non-linearity into the neural network",
+                "similarity": 0.7249,
+                "matched": true
+            },
+            {
+                "expected_point": "It allows neural networks to learn complex relationships",
+                "similarity": 0.4804,
+                "matched": false
+            },
+            {
+                "expected_point": "Examples include ReLU, sigmoid, and tanh",
+                "similarity": 0.6127,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "topic": "Deep Learning",
+        "question": "What is the role of an optimizer in neural network training?",
+        "baseline_semantic_correctness": 25.0,
+        "adaptive_semantic_correctness": 100.0,
+        "baseline_points": [
+            {
+                "expected_point": "An optimizer updates the model parameters or weights",
+                "similarity": 0.5663,
+                "matched": true
+            },
+            {
+                "expected_point": "It uses information from the loss or gradients",
+                "similarity": 0.4718,
+                "matched": false
+            },
+            {
+                "expected_point": "Its goal is to minimize the loss function",
+                "similarity": 0.4542,
+                "matched": false
+            },
+            {
+                "expected_point": "Examples include gradient descent and Adam",
+                "similarity": 0.3495,
+                "matched": false
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "An optimizer updates the model parameters or weights",
+                "similarity": 0.7555,
+                "matched": true
+            },
+            {
+                "expected_point": "It uses information from the loss or gradients",
+                "similarity": 0.6268,
+                "matched": true
+            },
+            {
+                "expected_point": "Its goal is to minimize the loss function",
+                "similarity": 0.6702,
+                "matched": true
+            },
+            {
+                "expected_point": "Examples include gradient descent and Adam",
+                "similarity": 0.5701,
+                "matched": true
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "topic": "Transformers",
+        "question": "What is self-attention in a Transformer?",
+        "baseline_semantic_correctness": 50.0,
+        "adaptive_semantic_correctness": 75.0,
+        "baseline_points": [
+            {
+                "expected_point": "Self-attention allows tokens to interact with other tokens in the same sequence",
+                "similarity": 0.6477,
+                "matched": true
+            },
+            {
+                "expected_point": "It calculates attention based on relationships between tokens",
+                "similarity": 0.5881,
+                "matched": true
+            },
+            {
+                "expected_point": "It uses query, key, and value representations",
+                "similarity": 0.444,
+                "matched": false
+            },
+            {
+                "expected_point": "It helps the model capture contextual relationships",
+                "similarity": 0.4898,
+                "matched": false
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "Self-attention allows tokens to interact with other tokens in the same sequence",
+                "similarity": 0.6172,
+                "matched": true
+            },
+            {
+                "expected_point": "It calculates attention based on relationships between tokens",
+                "similarity": 0.6493,
+                "matched": true
+            },
+            {
+                "expected_point": "It uses query, key, and value representations",
+                "similarity": 0.711,
+                "matched": true
+            },
+            {
+                "expected_point": "It helps the model capture contextual relationships",
+                "similarity": 0.4941,
+                "matched": false
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "topic": "Transformers",
+        "question": "What is the purpose of positional encoding?",
+        "baseline_semantic_correctness": 50.0,
+        "adaptive_semantic_correctness": 50.0,
+        "baseline_points": [
+            {
+                "expected_point": "Transformers do not inherently represent token order",
+                "similarity": 0.3196,
+                "matched": false
+            },
+            {
+                "expected_point": "Positional encoding provides information about token positions",
+                "similarity": 0.7006,
+                "matched": true
+            },
+            {
+                "expected_point": "It helps the model distinguish different positions in a sequence",
+                "similarity": 0.8292,
+                "matched": true
+            },
+            {
+                "expected_point": "It allows the Transformer to use information about word or token order",
+                "similarity": 0.4751,
+                "matched": false
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "Transformers do not inherently represent token order",
+                "similarity": 0.3932,
+                "matched": false
+            },
+            {
+                "expected_point": "Positional encoding provides information about token positions",
+                "similarity": 0.7135,
+                "matched": true
+            },
+            {
+                "expected_point": "It helps the model distinguish different positions in a sequence",
+                "similarity": 0.7493,
+                "matched": true
+            },
+            {
+                "expected_point": "It allows the Transformer to use information about word or token order",
+                "similarity": 0.4795,
+                "matched": false
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "topic": "Transformers",
+        "question": "What is the difference between an encoder and a decoder in a Transformer?",
+        "baseline_semantic_correctness": 100.0,
+        "adaptive_semantic_correctness": 100.0,
+        "baseline_points": [
+            {
+                "expected_point": "The encoder processes the input sequence and creates contextual representations",
+                "similarity": 0.8556,
+                "matched": true
+            },
+            {
+                "expected_point": "The decoder generates or predicts output tokens",
+                "similarity": 0.86,
+                "matched": true
+            },
+            {
+                "expected_point": "The decoder can use information from the encoder in encoder-decoder architectures",
+                "similarity": 0.7276,
+                "matched": true
+            },
+            {
+                "expected_point": "Encoders are commonly associated with understanding or representation tasks",
+                "similarity": 0.7207,
+                "matched": true
+            },
+            {
+                "expected_point": "Decoders are commonly associated with generation tasks",
+                "similarity": 0.6169,
+                "matched": true
+            }
+        ],
+        "adaptive_points": [
+            {
+                "expected_point": "The encoder processes the input sequence and creates contextual representations",
+                "similarity": 0.8076,
+                "matched": true
+            },
+            {
+                "expected_point": "The decoder generates or predicts output tokens",
+                "similarity": 0.8514,
+                "matched": true
+            },
+            {
+                "expected_point": "The decoder can use information from the encoder in encoder-decoder architectures",
+                "similarity": 0.7463,
+                "matched": true
+            },
+            {
+                "expected_point": "Encoders are commonly associated with understanding or representation tasks",
+                "similarity": 0.628,
+                "matched": true
+            },
+            {
+                "expected_point": "Decoders are commonly associated with generation tasks",
+                "similarity": 0.6591,
+                "matched": true
+            }
+        ]
+    }
+]

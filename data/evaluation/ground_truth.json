@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1,
+    "topic": "Machine Learning",
+    "question": "What is machine learning?",
+    "expected_points": [
+      "Machine learning is a branch of artificial intelligence",
+      "It enables systems to learn from data",
+      "It identifies patterns or relationships in data",
+      "It can make predictions or decisions without being explicitly programmed for every case"
+    ]
+  },
+  {
+    "id": 2,
+    "topic": "Machine Learning",
+    "question": "What is the difference between supervised and unsupervised learning?",
+    "expected_points": [
+      "Supervised learning uses labeled data",
+      "Unsupervised learning uses unlabeled data",
+      "Supervised learning learns a mapping from inputs to known outputs",
+      "Unsupervised learning discovers patterns or structure in data"
+    ]
+  },
+  {
+    "id": 3,
+    "topic": "Machine Learning",
+    "question": "What is overfitting in machine learning?",
+    "expected_points": [
+      "Overfitting occurs when a model learns the training data too closely",
+      "The model may learn noise or irrelevant details",
+      "Training performance is high",
+      "Performance on unseen or test data is poor"
+    ]
+  },
+  {
+    "id": 4,
+    "topic": "Machine Learning",
+    "question": "What is the purpose of a training dataset?",
+    "expected_points": [
+      "A training dataset is used to train a machine learning model",
+      "The model learns patterns or relationships from the training data",
+      "Model parameters are adjusted during training",
+      "The learned model can then make predictions on new data"
+    ]
+  },
+  {
+    "id": 5,
+    "topic": "Deep Learning",
+    "question": "What is backpropagation?",
+    "expected_points": [
+      "Backpropagation is used to train neural networks",
+      "It calculates or propagates the error backward through the network",
+      "It uses gradients to determine how model parameters should change",
+      "The gradients are used to update neural network weights"
+    ]
+  },
+  {
+    "id": 6,
+    "topic": "Deep Learning",
+    "question": "What is an activation function in a neural network?",
+    "expected_points": [
+      "An activation function is applied to the output of a neuron",
+      "It introduces non-linearity into the neural network",
+      "It allows neural networks to learn complex relationships",
+      "Examples include ReLU, sigmoid, and tanh"
+    ]
+  },
+  {
+    "id": 7,
+    "topic": "Deep Learning",
+    "question": "What is the role of an optimizer in neural network training?",
+    "expected_points": [
+      "An optimizer updates the model parameters or weights",
+      "It uses information from the loss or gradients",
+      "Its goal is to minimize the loss function",
+      "Examples include gradient descent and Adam"
+    ]
+  },
+  {
+    "id": 8,
+    "topic": "Transformers",
+    "question": "What is self-attention in a Transformer?",
+    "expected_points": [
+      "Self-attention allows tokens to interact with other tokens in the same sequence",
+      "It calculates attention based on relationships between tokens",
+      "It uses query, key, and value representations",
+      "It helps the model capture contextual relationships"
+    ]
+  },
+  {
+    "id": 9,
+    "topic": "Transformers",
+    "question": "What is the purpose of positional encoding?",
+    "expected_points": [
+      "Transformers do not inherently represent token order",
+      "Positional encoding provides information about token positions",
+      "It helps the model distinguish different positions in a sequence",
+      "It allows the Transformer to use information about word or token order"
+    ]
+  },
+  {
+    "id": 10,
+    "topic": "Transformers",
+    "question": "What is the difference between an encoder and a decoder in a Transformer?",
+    "expected_points": [
+      "The encoder processes the input sequence and creates contextual representations",
+      "The decoder generates or predicts output tokens",
+      "The decoder can use information from the encoder in encoder-decoder architectures",
+      "Encoders are commonly associated with understanding or representation tasks",
+      "Decoders are commonly associated with generation tasks"
+    ]
+  }
+]
