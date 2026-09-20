@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "topic": "Machine Learning",
+    "question": "What is machine learning?"
+  },
+  {
+    "id": 2,
+    "topic": "Machine Learning",
+    "question": "What is the difference between supervised and unsupervised learning?"
+  },
+  {
+    "id": 3,
+    "topic": "Machine Learning",
+    "question": "What is overfitting in machine learning?"
+  },
+  {
+    "id": 4,
+    "topic": "Machine Learning",
+    "question": "What is the purpose of a training dataset?"
+  },
+  {
+    "id": 5,
+    "topic": "Deep Learning",
+    "question": "What is backpropagation?"
+  },
+  {
+    "id": 6,
+    "topic": "Deep Learning",
+    "question": "What is an activation function in a neural network?"
+  },
+  {
+    "id": 7,
+    "topic": "Deep Learning",
+    "question": "What is the role of an optimizer in neural network training?"
+  },
+  {
+    "id": 8,
+    "topic": "Transformers",
+    "question": "What is self-attention in a Transformer?"
+  },
+  {
+    "id": 9,
+    "topic": "Transformers",
+    "question": "What is the purpose of positional encoding?"
+  },
+  {
+    "id": 10,
+    "topic": "Transformers",
+    "question": "What is the difference between an encoder and a decoder in a Transformer?"
+  }
+]
