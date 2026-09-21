@@ -66,6 +66,19 @@ def create_database():
                 REFERENCES student_profile(student_id)
         )
     """)
+    # Question history table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS question_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER,
+            question TEXT,
+            topic TEXT,
+            date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (student_id)
+                REFERENCES student_profile(student_id)
+        )
+    """)
+
 
     connection.commit()
     connection.close()
@@ -218,8 +231,66 @@ if __name__ == "__main__":
     create_database()
 
 
+def create_or_load_student(student_id, name):
 
-def record_question(student_id, topic):
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    # Check whether student already exists
+    cursor.execute(
+        """
+        SELECT student_id, name, level
+        FROM student_profile
+        WHERE student_id = ?
+        """,
+        (student_id,)
+    )
+
+    student = cursor.fetchone()
+
+    if student:
+        # Existing student
+        cursor.execute(
+            """
+            UPDATE student_profile
+            SET name = ?
+            WHERE student_id = ?
+            """,
+            (name, student_id)
+        )
+
+        connection.commit()
+        connection.close()
+
+        return {
+            "student_id": student[0],
+            "name": name,
+            "level": student[2],
+            "existing": True
+        }
+
+    # New student
+    cursor.execute(
+        """
+        INSERT INTO student_profile
+        (student_id, name, level)
+        VALUES (?, ?, 'Beginner')
+        """,
+        (student_id, name)
+    )
+
+    connection.commit()
+    connection.close()
+
+    return {
+        "student_id": student_id,
+        "name": name,
+        "level": "Beginner",
+        "existing": False
+    }
+
+
+def record_question(student_id, topic, question=None):
     connection = sqlite3.connect(DATABASE_PATH)
     cursor = connection.cursor()
 
@@ -251,6 +322,18 @@ def record_question(student_id, topic):
             (student_id, topic, questions_asked)
             VALUES (?, ?, 1)
         """, (student_id, topic))
+
+        # Store actual question in history
+    if question:
+        cursor.execute("""
+            INSERT INTO question_history
+            (student_id, question, topic)
+            VALUES (?, ?, ?)
+        """, (
+            student_id,
+            question,
+            topic
+        ))
 
     connection.commit()
     connection.close()
@@ -591,3 +674,172 @@ def get_learner_context(student_id, topic):
     }
 
 
+def get_question_history(student_id):
+
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        SELECT question, topic, date
+        FROM question_history
+        WHERE student_id = ?
+        ORDER BY id DESC
+        """,
+        (student_id,)
+    )
+
+    history = cursor.fetchall()
+
+    connection.close()
+
+    return history
+
+
+
+def get_all_students():
+
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            student_id,
+            name,
+            level,
+            total_questions,
+            total_quizzes,
+            average_score
+        FROM student_profile
+        ORDER BY student_id
+        """
+    )
+
+    students = cursor.fetchall()
+
+    connection.close()
+
+    return students
+
+
+def get_student_progress(student_id):
+
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    # Get overall student profile
+    cursor.execute(
+        """
+        SELECT
+            name,
+            level,
+            total_questions,
+            total_quizzes,
+            average_score
+        FROM student_profile
+        WHERE student_id = ?
+        """,
+        (student_id,)
+    )
+
+    profile = cursor.fetchone()
+
+    # Get topic-wise progress
+    cursor.execute(
+        """
+        SELECT
+            topic,
+            questions_asked,
+            quiz_attempts,
+            average_score,
+            best_score
+        FROM topic_progress
+        WHERE student_id = ?
+        ORDER BY topic
+        """,
+        (student_id,)
+    )
+
+    topics = cursor.fetchall()
+
+    connection.close()
+
+    return {
+        "profile": profile,
+        "topics": topics
+    }
+
+
+def get_profile_analysis(student_id):
+
+    connection = sqlite3.connect(DATABASE_PATH)
+    cursor = connection.cursor()
+
+    # Overall profile
+    cursor.execute(
+        """
+        SELECT
+            name,
+            level,
+            total_questions,
+            total_quizzes,
+            average_score
+        FROM student_profile
+        WHERE student_id = ?
+        """,
+        (student_id,)
+    )
+
+    profile = cursor.fetchone()
+
+    # Topic performance
+    cursor.execute(
+        """
+        SELECT
+            topic,
+            questions_asked,
+            quiz_attempts,
+            average_score,
+            best_score
+        FROM topic_progress
+        WHERE student_id = ?
+        ORDER BY average_score DESC
+        """,
+        (student_id,)
+    )
+
+    topics = cursor.fetchall()
+
+    connection.close()
+
+    if profile is None:
+        return None
+
+    # Find strongest and weakest topic
+    strongest_topic = None
+    weakest_topic = None
+
+    topics_with_scores = [
+        topic for topic in topics
+        if topic[3] is not None
+    ]
+
+    if topics_with_scores:
+
+        strongest_topic = max(
+            topics_with_scores,
+            key=lambda x: x[3]
+        )[0]
+
+        weakest_topic = min(
+            topics_with_scores,
+            key=lambda x: x[3]
+        )[0]
+
+    return {
+        "profile": profile,
+        "topics": topics,
+        "strongest_topic": strongest_topic,
+        "weakest_topic": weakest_topic
+    }

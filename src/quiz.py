@@ -1,9 +1,14 @@
 import json
+from difflib import SequenceMatcher
+
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_ollama import OllamaLLM
-from learner_profile import record_quiz_result
-from learner_profile import record_quiz_result, get_adaptive_difficulty
+from src.learner_profile import (
+    record_quiz_result,
+    get_adaptive_difficulty
+)
+
 
 def adjust_difficulty(current_difficulty, is_correct):
 
@@ -49,12 +54,45 @@ def retrieve_quiz_content(topic, k=5):
     Retrieve educational content related to the selected topic.
     """
 
-    results = vectorstore.similarity_search(
+    results = vectorstore.max_marginal_relevance_search(
         topic,
-        k=k
+        k=k,
+        fetch_k=20
     )
 
     return results
+
+
+def is_duplicate_question(new_question, previous_questions):
+    """
+    Check whether the newly generated question is too similar
+    to any previously generated question.
+    """
+
+    if not previous_questions:
+        return False
+
+    new_question = new_question.lower().strip()
+
+    for previous_question in previous_questions:
+
+        previous_question = previous_question.lower().strip()
+
+        # Exact duplicate
+        if new_question == previous_question:
+            return True
+
+        # Similarity check
+        similarity = SequenceMatcher(
+            None,
+            new_question,
+            previous_question
+        ).ratio()
+
+        if similarity >= 0.75:
+            return True
+
+    return False
 
 
 def generate_quiz_question(topic,
@@ -93,9 +131,29 @@ Previous questions already generated:
 
 
 
-Generate a DIFFERENT question from previous questions.
-Do not repeat the same question or concept.
-Try to test a different concept from the educational content.
+IMPORTANT QUESTION DIVERSITY RULES:
+
+The following questions have ALREADY been asked:
+
+{previous_questions_text}
+
+You MUST NOT:
+
+- Repeat any previous question.
+- Rephrase a previous question.
+- Ask the same concept using different wording.
+- Test the same definition again.
+- Test the same fact again.
+- Use the same underlying concept as a previous question.
+
+Each new question MUST test a different concept,
+relationship, application, or fact from the educational content.
+
+If a previous question tested one concept, choose another
+concept from the available educational content.
+
+Before returning the question, compare it against EVERY
+previous question and reject it if it is substantially similar.
 
 Return ONLY valid JSON in exactly this format:
 
@@ -138,13 +196,40 @@ Rules:
     response = llm.invoke(prompt)
 
     try:
+
         quiz = json.loads(response)
+
+        # Check for duplicate question
+        if is_duplicate_question(
+            quiz["question"],
+            previous_questions
+        ):
+
+            print("\n⚠️ Duplicate question detected.")
+            print("Question rejected.")
+
+            return None
+
         return quiz
 
     except json.JSONDecodeError:
-        print("\nError: Llama did not return valid JSON.")
+
+        print(
+            "\nError: Llama did not return valid JSON."
+        )
+
         print("\nRaw response:")
         print(response)
+
+        return None
+
+    except KeyError:
+
+        print(
+            "\nError: Generated quiz is missing "
+            "the question field."
+        )
+
         return None
 
 
