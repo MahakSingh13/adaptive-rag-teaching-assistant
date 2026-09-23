@@ -2,5 +2,8 @@
 __pycache__/
 *.pyc
 data/learner.db
-data/vectorstore/
+
 .env
+.streamlit/secrets.toml
+
+

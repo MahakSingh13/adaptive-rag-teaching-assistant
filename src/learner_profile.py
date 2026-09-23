@@ -1,8 +1,10 @@
+import os
 import sqlite3
 from pathlib import Path
 
-# Database location
-DATABASE_PATH = Path("data/learner.db")
+DATABASE_PATH = Path(
+    os.getenv("DATABASE_PATH", "data/learner.db")
+)
 
 def normalize_topic(topic):
     topic = topic.strip().lower()
